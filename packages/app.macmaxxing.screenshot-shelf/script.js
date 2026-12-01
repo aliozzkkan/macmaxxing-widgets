@@ -8,9 +8,38 @@ function dayLabel(seconds) {
   return String(date.getDate()) + "/" + String(date.getMonth() + 1);
 }
 
+function pad(number) {
+  return number < 10 ? "0" + number : String(number);
+}
+
+function clock(seconds) {
+  var date = new Date(seconds * 1000);
+  return pad(date.getHours()) + ":" + pad(date.getMinutes());
+}
+
+function todayCount() {
+  var today = new Date().toDateString();
+  return items.filter(function (item) { return new Date(item.modifiedAt * 1000).toDateString() === today; }).length;
+}
+
+function weekCount() {
+  var cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 7);
+  var since = cutoff.getTime() / 1000;
+  var count = 0;
+  items.forEach(function (item) { if (item.modifiedAt >= since) { count += 1; } });
+  return count;
+}
+
+// "26/10 10:14": one format everywhere (language-neutral).
+function timeLabel(seconds) {
+  var date = new Date(seconds * 1000);
+  return String(date.getDate()) + "/" + String(date.getMonth() + 1) + " " + pad(date.getHours()) + ":" + pad(date.getMinutes());
+}
+
 function limit() {
   var rows = widget.settings.maximumRows;
-  return typeof rows === "number" && rows > 0 ? Math.min(rows, 20) : 6;
+  return typeof rows === "number" && rows > 0 ? Math.min(rows, 20) : 12;
 }
 
 // Captures per day over the listed items: measured counts only.
@@ -27,10 +56,23 @@ function days() {
 
 function render() {
   var latest = items[0] || null;
+  var shown = items.map(function (item) {
+    return { id: item.id, name: item.name, thumbnail: item.thumbnail, file: item.file, time: timeLabel(item.modifiedAt) };
+  });
   widget.setState({
-    items: items,
+    items: shown,
+    grid2: shown.slice(0, 2),
+    grid3: shown.slice(0, 3),
+    grid6: shown.slice(0, 6),
+    grid8: shown.slice(0, 8),
+    grid12: shown.slice(0, 12),
     count: items.length,
     hasItems: items.length > 0,
+    latestTime: latest ? timeLabel(latest.modifiedAt) : "",
+    latestClock: latest ? clock(latest.modifiedAt) : "",
+    todayCount: todayCount(),
+    weekCount: weekCount(),
+    showStatus: scanStatus !== "ok",
     latestName: latest ? latest.name : "",
     latestThumbnail: latest ? latest.thumbnail : "",
     latestFile: latest ? latest.file : "",

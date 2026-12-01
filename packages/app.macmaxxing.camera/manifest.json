@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "app.macmaxxing.camera",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minimumHostVersion": "1.0.0",
   "author": {
     "name": "Appnor",
@@ -9,7 +9,7 @@
   },
   "presentation": {
     "title": "Kamera",
-    "summary": "Kamera önizlemesi ve izin durumunu hızlı erişime taşır.",
+    "summary": "Kamera Stüdyosu'nu açar, izin ve kayıt durumunu gösterir.",
     "category": "tools",
     "systemImageName": "camera",
     "accentHex": "FF453A",
@@ -37,6 +37,6 @@
     }
   ],
   "allowedNetworkHosts": [],
-  "refreshIntervalSeconds": 5,
+  "refreshIntervalSeconds": 60,
   "defaultSettings": {}
 }

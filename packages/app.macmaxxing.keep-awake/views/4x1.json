@@ -4,15 +4,24 @@
   "children": [
     {
       "type": "vstack",
-      "spacing": 2,
+      "spacing": 0,
       "children": [
         {
           "type": "when",
-          "condition": "state.isActive",
+          "condition": "state.isTimed",
+          "then": {
+            "type": "text",
+            "text": "{{t.awakeRemaining}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIndefinite",
           "then": {
             "type": "text",
             "text": "{{t.awake}}",
-            "style": "title"
+            "style": "caption"
           }
         },
         {
@@ -20,8 +29,8 @@
           "condition": "state.isIdle",
           "then": {
             "type": "text",
-            "text": "{{t.off}}",
-            "style": "title"
+            "text": "{{t.status}}",
+            "style": "caption"
           }
         },
         {
@@ -41,6 +50,15 @@
             "text": "{{t.indef}}",
             "style": "value"
           }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.off}}",
+            "style": "value"
+          }
         }
       ]
     },
@@ -48,49 +66,30 @@
       "type": "spacer"
     },
     {
-      "type": "when",
-      "condition": "state.isIdle",
-      "then": {
-        "type": "hstack",
-        "spacing": 6,
-        "children": [
-          {
+      "type": "vstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isActive",
+          "then": {
             "type": "button",
-            "title": "{{t.m15}}",
-            "action": "start15"
-          },
-          {
-            "type": "button",
-            "title": "{{t.h1}}",
-            "action": "start60"
-          },
-          {
-            "type": "button",
-            "title": "{{t.indef}}",
-            "action": "startIndefinite"
+            "title": "{{t.stop}}",
+            "action": "stop",
+            "symbol": "stop.fill"
           }
-        ]
-      }
-    },
-    {
-      "type": "when",
-      "condition": "state.isIdle",
-      "then": {
-        "type": "button",
-        "title": "{{t.start}}",
-        "action": "start15",
-        "symbol": "play.fill"
-      }
-    },
-    {
-      "type": "when",
-      "condition": "state.isActive",
-      "then": {
-        "type": "button",
-        "title": "{{t.stop}}",
-        "action": "stop",
-        "symbol": "stop.fill"
-      }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "button",
+            "title": "{{t.start}}",
+            "action": "start15",
+            "symbol": "play.fill"
+          }
+        }
+      ]
     }
   ]
 }

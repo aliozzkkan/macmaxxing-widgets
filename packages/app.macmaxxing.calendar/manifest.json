@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "app.macmaxxing.calendar",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "minimumHostVersion": "1.0.0",
   "author": {
     "name": "Appnor",
@@ -37,9 +37,9 @@
     }
   ],
   "allowedNetworkHosts": [],
-  "refreshIntervalSeconds": 10,
+  "refreshIntervalSeconds": 60,
   "defaultSettings": {
     "maximumRows": 6,
-    "refreshIntervalSeconds": 10
+    "refreshIntervalSeconds": 60
   }
 }

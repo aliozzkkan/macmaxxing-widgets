@@ -1,3 +1,22 @@
 {
-  "type": "spacer"
+  "type": "vstack",
+  "children": [
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "text",
+      "text": "{{state.primary}}",
+      "style": "value"
+    },
+    {
+      "type": "text",
+      "text": "{{t.batPct}}",
+      "style": "caption"
+    },
+    {
+      "type": "spacer"
+    }
+  ],
+  "spacing": 0
 }

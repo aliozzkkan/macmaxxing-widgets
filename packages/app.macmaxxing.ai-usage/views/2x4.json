@@ -9,16 +9,16 @@
           "children": [
             {
               "type": "when",
-              "condition": "state.hasData",
+              "condition": "state.by4.hasData",
               "then": {
                 "type": "text",
-                "text": "{{state.leastText}} {{t.left}}",
+                "text": "{{state.by4.leastText}} {{t.left}}",
                 "style": "value"
               }
             },
             {
               "type": "when",
-              "condition": "state.isEmpty",
+              "condition": "state.by4.isEmpty",
               "then": {
                 "type": "text",
                 "text": "{{t.noSession}}",
@@ -27,16 +27,16 @@
             },
             {
               "type": "when",
-              "condition": "state.hasData",
+              "condition": "state.by4.hasData",
               "then": {
                 "type": "text",
-                "text": "{{state.caption}}",
+                "text": "{{state.by4.caption}}",
                 "style": "caption"
               }
             },
             {
               "type": "when",
-              "condition": "state.isEmpty",
+              "condition": "state.by4.isEmpty",
               "then": {
                 "type": "text",
                 "text": "{{t.noSessionBody}}",
@@ -51,11 +51,11 @@
         },
         {
           "type": "when",
-          "condition": "state.hasData",
+          "condition": "state.by4.hasData",
           "then": {
             "type": "ring",
             "label": "{{t.usage}}",
-            "percent": "{{state.maxUsed}}"
+            "percent": "{{state.by4.maxUsed}}"
           }
         }
       ],
@@ -63,7 +63,7 @@
     },
     {
       "type": "rows",
-      "items": "state.rows",
+      "items": "state.by4.rows",
       "title": "title",
       "value": "value"
     }

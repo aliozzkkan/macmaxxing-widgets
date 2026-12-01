@@ -1,6 +1,8 @@
 {
   "adapter": "Зарядное устройство",
+  "batPct": "{{state.batteryPercent}}%",
   "battery": "Аккумулятор",
+  "charging": "Charging",
   "comfortable": "Сбалансированный",
   "compact": "Компактный",
   "density": "Внешний вид",
@@ -9,9 +11,13 @@
   "flow": "ПОТОК ЭНЕРГИИ",
   "incoming": "Вход",
   "load": "Выход",
+  "onBattery": "On battery",
+  "peak": "Peak",
   "refreshInterval": "Интервал обновления (секунды)",
   "remaining": "Расчетное",
+  "statusLabel": "Battery power",
   "subtitle": "Текущая мощность",
+  "trend": "Trend",
   "widget.summary": "Показывает текущие ватты, уровень аккумулятора, статус зарядки и график мощности.",
   "widget.title": "Центр питания"
 }

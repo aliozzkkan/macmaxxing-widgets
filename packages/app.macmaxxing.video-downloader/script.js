@@ -4,7 +4,23 @@ var latest = { state: "idle" };
 function render() {
   var state = latest.state || "idle";
   var busy = state === "preparing" || state === "downloading";
+  var settings = widget.settings || {};
+  var format = settings.videoFormat || "compatibleMP4";
+  var height = settings.maximumVideoHeight;
+  var subtitle = latest.title || (state === "failed" ? latest.message : "") || "";
+  var lastName = latest.lastFile ? String(latest.lastFile).split("/").pop() : "";
   widget.setState({
+    notDownloading: state !== "downloading",
+    canPaste: !busy && state !== "finished",
+    subtitle: subtitle,
+    hasSubtitle: !!subtitle,
+    lastName: lastName,
+    hasLast: !!lastName,
+    noLast: !lastName,
+    fmtMP4: format === "compatibleMP4",
+    fmtOriginal: format === "original",
+    fmtAudio: format === "audioMP3",
+    heightText: format === "audioMP3" || !height ? "\u2014" : height + "p",
     state: state,
     isIdle: state === "idle",
     isPreparing: state === "preparing",
@@ -14,7 +30,7 @@ function render() {
     isFailed: state === "failed",
     isCancelled: state === "cancelled",
     canStart: !busy,
-    progress: typeof latest.progress === "number" ? latest.progress : 0,
+    progress: typeof latest.progress === "number" ? Math.round(latest.progress) : 0,
     title: latest.title || "",
     hasTitle: !!latest.title,
     message: latest.message || "",

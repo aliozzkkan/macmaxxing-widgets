@@ -1,49 +1,32 @@
 {
-  "type": "vstack",
-  "children": [
+  "type": "list",
+  "items": "state.list2x2",
+  "id": "id",
+  "title": "title",
+  "symbol": "sym",
+  "image": "image",
+  "action": "copy",
+  "menu": [
     {
-      "type": "when",
-      "condition": "state.settings.showSearch",
-      "then": {
-        "type": "textField",
-        "key": "query",
-        "placeholder": "{{t.search}}",
-        "action": "search"
-      }
+      "title": "{{t.copy}}",
+      "action": "copy",
+      "symbol": "doc.on.doc"
     },
     {
-      "type": "list",
-      "items": "state.items",
-      "id": "id",
-      "title": "title",
-      "detail": "detail",
-      "symbol": "sym",
-      "image": "image",
-      "action": "copy",
-      "menu": [
-        {
-          "title": "{{t.copy}}",
-          "action": "copy",
-          "symbol": "doc.on.doc"
-        },
-        {
-          "title": "{{t.copyClean}}",
-          "action": "copyClean",
-          "symbol": "link"
-        },
-        {
-          "title": "{{t.pin}}",
-          "action": "pin",
-          "symbol": "pin"
-        },
-        {
-          "title": "{{t.paste}}",
-          "action": "paste",
-          "symbol": "text.badge.checkmark"
-        }
-      ],
-      "emptyText": "{{t.empty}}"
+      "title": "{{t.copyClean}}",
+      "action": "copyClean",
+      "symbol": "link"
+    },
+    {
+      "title": "{{t.pin}}",
+      "action": "pin",
+      "symbol": "pin"
+    },
+    {
+      "title": "{{t.paste}}",
+      "action": "paste",
+      "symbol": "text.badge.checkmark"
     }
   ],
-  "spacing": 6
+  "emptyText": "{{t.empty}}"
 }

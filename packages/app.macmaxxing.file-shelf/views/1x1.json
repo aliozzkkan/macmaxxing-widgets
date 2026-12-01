@@ -10,10 +10,6 @@
     "type": "vstack",
     "children": [
       {
-        "type": "symbol",
-        "name": "tray.full"
-      },
-      {
         "type": "value",
         "label": "{{t.items}}",
         "value": "{{state.count}}"

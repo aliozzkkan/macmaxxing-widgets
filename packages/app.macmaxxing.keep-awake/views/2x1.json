@@ -1,18 +1,27 @@
 {
   "type": "hstack",
-  "spacing": 10,
+  "spacing": 0,
   "children": [
     {
       "type": "vstack",
-      "spacing": 2,
+      "spacing": 0,
       "children": [
         {
           "type": "when",
-          "condition": "state.isActive",
+          "condition": "state.isTimed",
+          "then": {
+            "type": "text",
+            "text": "{{t.awakeRemaining}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIndefinite",
           "then": {
             "type": "text",
             "text": "{{t.awake}}",
-            "style": "title"
+            "style": "caption"
           }
         },
         {
@@ -20,8 +29,8 @@
           "condition": "state.isIdle",
           "then": {
             "type": "text",
-            "text": "{{t.off}}",
-            "style": "title"
+            "text": "{{t.status}}",
+            "style": "caption"
           }
         },
         {
@@ -39,6 +48,15 @@
           "then": {
             "type": "text",
             "text": "{{t.indef}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.off}}",
             "style": "value"
           }
         }

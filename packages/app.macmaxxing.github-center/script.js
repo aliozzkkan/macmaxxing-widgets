@@ -12,7 +12,7 @@ function render() {
     isMissing: latest.status === "ghMissing",
     isSignedOut: latest.status === "signedOut",
     isFailed: latest.status === "failed",
-    unread: latest.unread || 0,
+    unread: latest.capped ? (latest.unread + "+") : (latest.unread || 0),
     firstTitle: first ? first.title : "",
     firstRepo: first ? first.repo : "",
     rows: items.slice(0, 12).map(function (item) {

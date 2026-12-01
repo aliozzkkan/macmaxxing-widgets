@@ -103,6 +103,35 @@
         "action": "requestAccess",
         "symbol": "calendar"
       }
+    },
+    {
+      "type": "when",
+      "condition": "state.canJoin",
+      "then": {
+        "type": "button",
+        "title": "{{t.join}}",
+        "action": "join",
+        "symbol": "video.fill"
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.isDenied",
+      "then": {
+        "type": "button",
+        "title": "{{t.openSettings}}",
+        "action": "openSettings",
+        "symbol": "gearshape"
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.loadFailed",
+      "then": {
+        "type": "text",
+        "text": "{{t.loadFailed}}",
+        "style": "caption"
+      }
     }
   ],
   "spacing": 10

@@ -92,6 +92,15 @@
       "spacing": 8
     },
     {
+      "type": "when",
+      "condition": "state.loadFailed",
+      "then": {
+        "type": "text",
+        "text": "{{t.loadFailed}}",
+        "style": "caption"
+      }
+    },
+    {
       "type": "spacer"
     }
   ],

@@ -23,7 +23,7 @@
           "children": [
             {
               "type": "when",
-              "condition": "state.hasData",
+              "condition": "state.by4.hasData",
               "then": {
                 "type": "vstack",
                 "children": [
@@ -34,7 +34,7 @@
                   },
                   {
                     "type": "text",
-                    "text": "{{state.caption}}",
+                    "text": "{{state.by4.caption}}",
                     "style": "caption"
                   }
                 ],
@@ -43,7 +43,7 @@
             },
             {
               "type": "when",
-              "condition": "state.isEmpty",
+              "condition": "state.by4.isEmpty",
               "then": {
                 "type": "vstack",
                 "children": [
@@ -68,11 +68,11 @@
         },
         {
           "type": "when",
-          "condition": "state.hasData",
+          "condition": "state.by4.hasData",
           "then": {
             "type": "value",
             "label": "{{t.remaining}}",
-            "value": "{{state.leastText}}"
+            "value": "{{state.by4.leastText}}"
           }
         }
       ],
@@ -92,7 +92,7 @@
             {
               "type": "chart",
               "kind": "bar",
-              "series": "state.chart",
+              "series": "state.by4.chart",
               "isLive": true,
               "accessibilityLabel": "{{t.chartAccessibility}}"
             },
@@ -117,7 +117,7 @@
               "children": [
                 {
                   "type": "when",
-                  "condition": "state.slots.0",
+                  "condition": "state.by4.slots.0",
                   "then": {
                     "type": "vstack",
                     "children": [
@@ -126,7 +126,7 @@
                         "children": [
                           {
                             "type": "text",
-                            "text": "{{state.slots.0.name}}",
+                            "text": "{{state.by4.slots.0.name}}",
                             "style": "caption"
                           },
                           {
@@ -134,7 +134,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "{{state.slots.0.usedText}}",
+                            "text": "{{state.by4.slots.0.usedText}}",
                             "style": "caption"
                           }
                         ],
@@ -142,11 +142,11 @@
                       },
                       {
                         "type": "progress",
-                        "value": "state.slots.0.used"
+                        "value": "state.by4.slots.0.used"
                       },
                       {
                         "type": "when",
-                        "condition": "state.slots.0.hasReset",
+                        "condition": "state.by4.slots.0.hasReset",
                         "then": {
                           "type": "hstack",
                           "children": [
@@ -160,7 +160,7 @@
                             },
                             {
                               "type": "countdown",
-                              "until": "state.slots.0.resetAt",
+                              "until": "state.by4.slots.0.resetAt",
                               "style": "caption"
                             }
                           ],
@@ -173,7 +173,7 @@
                 },
                 {
                   "type": "when",
-                  "condition": "state.slots.1",
+                  "condition": "state.by4.slots.1",
                   "then": {
                     "type": "vstack",
                     "children": [
@@ -182,7 +182,7 @@
                         "children": [
                           {
                             "type": "text",
-                            "text": "{{state.slots.1.name}}",
+                            "text": "{{state.by4.slots.1.name}}",
                             "style": "caption"
                           },
                           {
@@ -190,7 +190,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "{{state.slots.1.usedText}}",
+                            "text": "{{state.by4.slots.1.usedText}}",
                             "style": "caption"
                           }
                         ],
@@ -198,11 +198,11 @@
                       },
                       {
                         "type": "progress",
-                        "value": "state.slots.1.used"
+                        "value": "state.by4.slots.1.used"
                       },
                       {
                         "type": "when",
-                        "condition": "state.slots.1.hasReset",
+                        "condition": "state.by4.slots.1.hasReset",
                         "then": {
                           "type": "hstack",
                           "children": [
@@ -216,7 +216,7 @@
                             },
                             {
                               "type": "countdown",
-                              "until": "state.slots.1.resetAt",
+                              "until": "state.by4.slots.1.resetAt",
                               "style": "caption"
                             }
                           ],
@@ -229,7 +229,7 @@
                 },
                 {
                   "type": "when",
-                  "condition": "state.slots.2",
+                  "condition": "state.by4.slots.2",
                   "then": {
                     "type": "vstack",
                     "children": [
@@ -238,7 +238,7 @@
                         "children": [
                           {
                             "type": "text",
-                            "text": "{{state.slots.2.name}}",
+                            "text": "{{state.by4.slots.2.name}}",
                             "style": "caption"
                           },
                           {
@@ -246,7 +246,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "{{state.slots.2.usedText}}",
+                            "text": "{{state.by4.slots.2.usedText}}",
                             "style": "caption"
                           }
                         ],
@@ -254,11 +254,11 @@
                       },
                       {
                         "type": "progress",
-                        "value": "state.slots.2.used"
+                        "value": "state.by4.slots.2.used"
                       },
                       {
                         "type": "when",
-                        "condition": "state.slots.2.hasReset",
+                        "condition": "state.by4.slots.2.hasReset",
                         "then": {
                           "type": "hstack",
                           "children": [
@@ -272,7 +272,7 @@
                             },
                             {
                               "type": "countdown",
-                              "until": "state.slots.2.resetAt",
+                              "until": "state.by4.slots.2.resetAt",
                               "style": "caption"
                             }
                           ],
@@ -285,7 +285,7 @@
                 },
                 {
                   "type": "when",
-                  "condition": "state.slots.3",
+                  "condition": "state.by4.slots.3",
                   "then": {
                     "type": "vstack",
                     "children": [
@@ -294,7 +294,7 @@
                         "children": [
                           {
                             "type": "text",
-                            "text": "{{state.slots.3.name}}",
+                            "text": "{{state.by4.slots.3.name}}",
                             "style": "caption"
                           },
                           {
@@ -302,7 +302,7 @@
                           },
                           {
                             "type": "text",
-                            "text": "{{state.slots.3.usedText}}",
+                            "text": "{{state.by4.slots.3.usedText}}",
                             "style": "caption"
                           }
                         ],
@@ -310,11 +310,11 @@
                       },
                       {
                         "type": "progress",
-                        "value": "state.slots.3.used"
+                        "value": "state.by4.slots.3.used"
                       },
                       {
                         "type": "when",
-                        "condition": "state.slots.3.hasReset",
+                        "condition": "state.by4.slots.3.hasReset",
                         "then": {
                           "type": "hstack",
                           "children": [
@@ -328,7 +328,7 @@
                             },
                             {
                               "type": "countdown",
-                              "until": "state.slots.3.resetAt",
+                              "until": "state.by4.slots.3.resetAt",
                               "style": "caption"
                             }
                           ],

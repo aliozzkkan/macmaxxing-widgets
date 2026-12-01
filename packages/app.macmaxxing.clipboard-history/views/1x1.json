@@ -2,14 +2,15 @@
   "type": "vstack",
   "children": [
     {
-      "type": "symbol",
-      "name": "doc.on.clipboard"
+      "type": "text",
+      "text": "{{state.count}}",
+      "style": "value"
     },
     {
-      "type": "value",
-      "label": "{{t.items}}",
-      "value": "{{state.count}}"
+      "type": "text",
+      "text": "{{t.items}}",
+      "style": "body"
     }
   ],
-  "spacing": 4
+  "spacing": 1
 }

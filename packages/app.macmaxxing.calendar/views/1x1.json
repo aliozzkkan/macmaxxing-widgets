@@ -41,6 +41,15 @@
       }
     },
     {
+      "type": "when",
+      "condition": "state.loadFailed",
+      "then": {
+        "type": "text",
+        "text": "{{t.loadFailed}}",
+        "style": "value"
+      }
+    },
+    {
       "type": "spacer"
     }
   ],

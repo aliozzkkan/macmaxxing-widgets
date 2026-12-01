@@ -10,6 +10,14 @@ function render() {
   var level = latest.insight ? latest.insight.level : "";
   var density = widget.settings.density;
   widget.setState({
+    primaryNum: typeof battery === "number" ? sign + Math.abs(battery).toFixed(1) : "--",
+    isCharging: !!latest.charging,
+    isNotCharging: !latest.charging,
+    hasBattery: typeof latest.batteryPercent === "number",
+    hasRemaining: !!latest.timeRemaining,
+    inNum: typeof latest.incomingW === "number" ? latest.incomingW.toFixed(1) : "--",
+    loadNum: typeof latest.systemLoadW === "number" ? latest.systemLoadW.toFixed(1) : "--",
+    histPeak: (function () { var m = 0; (latest.history || []).forEach(function (p) { m = Math.max(m, p.in || 0, p.load || 0); }); return m.toFixed(1); })(),
     primary: typeof battery === "number" ? sign + Math.abs(battery).toFixed(1) + " W" : "--",
     incomingText: watts(latest.incomingW),
     loadText: watts(latest.systemLoadW),
@@ -18,7 +26,7 @@ function render() {
     timeRemaining: latest.timeRemaining,
     adapterName: latest.adapter ? latest.adapter.name : "--",
     flow: latest.flow || [],
-    history: latest.history || [],
+    history: (function () { var h = latest.history || []; var peak = 0; h.forEach(function (p) { peak = Math.max(peak, p.in || 0, p.load || 0); }); var k = peak > 0 ? 100 / peak : 1; return h.map(function (p, i) { return { t: i, in: Math.round((p.in || 0) * k), load: Math.round((p.load || 0) * k) }; }); })(), // history: normalized (Charts loses precision on epoch x values)
     insight: latest.insight ? {
       title: latest.insight.title, detail: latest.insight.detail, trend: latest.insight.trend || "",
       isGood: level === "good", isWarning: level === "warning", isCritical: level === "critical",

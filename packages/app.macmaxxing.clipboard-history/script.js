@@ -10,17 +10,64 @@ function limit() {
   return typeof rows === "number" && rows > 0 ? Math.min(rows, 100) : 20;
 }
 
+// A display form of a title that fits `max` characters without an ellipsis: links lose scheme,
+// "www." and query; text keeps its first words; files keep their extension.
+function fit(kind, title, max) {
+  var text = String(title || "").replace(/\s+/g, " ").trim();
+  if (kind === "link") {
+    text = text.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").replace(/^www\./i, "").split("?")[0].split("#")[0].replace(/\/$/, "");
+  }
+  if (text.length <= max) { return text; }
+  if (kind === "file" || kind === "image") {
+    var dot = text.lastIndexOf(".");
+    if (dot > 0 && text.length - dot <= 6) { return text.slice(0, Math.max(1, max - (text.length - dot))) + text.slice(dot); }
+  }
+  if (kind === "link") {
+    var parts = text.split("/");
+    var out = parts[0];
+    for (var i = 1; i < parts.length && (out + "/" + parts[i]).length <= max; i += 1) { out += "/" + parts[i]; }
+    return out.length <= max ? out : out.slice(0, max);
+  }
+  var words = text.split(" ");
+  var line = words[0];
+  for (var j = 1; j < words.length && (line + " " + words[j]).length <= max; j += 1) { line += " " + words[j]; }
+  line = line.length <= max ? line : line.slice(0, max);
+  return line.replace(/[\s&|:;,\-]+$/, "");
+}
+
+function shortRows(max, count, withDetail) {
+  return items.slice(0, count).map(function (item) {
+    return {
+      id: item.id,
+      title: fit(item.kind, item.title, max),
+      detail: withDetail ? (item.detail || "") : "",
+      sym: item.pinned ? "pin.fill" : KIND_SYMBOLS[item.kind] || "doc",
+      image: item.image || ""
+    };
+  });
+}
+
 function render() {
   var counts = {};
   items.forEach(function (item) { counts[item.kind] = (counts[item.kind] || 0) + 1; });
   var kinds = [{ t: 0, text: counts.text || 0, link: counts.link || 0, file: counts.file || 0, image: counts.image || 0 }];
+  var rows = items.map(function (item) {
+    return { id: item.id, title: item.title, detail: item.detail || "", sym: item.pinned ? "pin.fill" : KIND_SYMBOLS[item.kind] || "doc", image: item.image || "" };
+  });
   widget.setState({
-    items: items.map(function (item) {
-      return { id: item.id, title: item.title, detail: item.detail || "", sym: item.pinned ? "pin.fill" : KIND_SYMBOLS[item.kind] || "doc", image: item.image || "" };
-    }),
+    items: rows,
+    list2x2: shortRows(19, 4, false),
+    list3x2: shortRows(31, 4, false),
+    list3x3: shortRows(33, 6, false),
+    list4x3: shortRows(46, 5, false),
+    list4: shortRows(46, 4, true),
+    list4x4: shortRows(46, 9, false),
+    list7: shortRows(46, 7, true),
     count: items.length,
     hasItems: items.length > 0,
     latest: items.length ? items[0].title : "",
+    latestSym: rows.length ? rows[0].sym : "doc",
+    latestDetail: rows.length ? rows[0].detail : "",
     kinds: kinds,
     feedback: feedback
   });

@@ -2,71 +2,82 @@
   "type": "vstack",
   "children": [
     {
-      "type": "hstack",
-      "children": [
-        {
-          "type": "vstack",
-          "children": [
-            {
-              "type": "when",
-              "condition": "state.hasData",
-              "then": {
+      "type": "when",
+      "condition": "state.by2.hasData",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
                 "type": "text",
-                "text": "{{state.leastText}} {{t.left}}",
-                "style": "value"
-              }
-            },
-            {
-              "type": "when",
-              "condition": "state.isEmpty",
-              "then": {
+                "text": "{{t.lowest}}",
+                "style": "caption"
+              },
+              {
                 "type": "text",
-                "text": "{{t.noSession}}",
-                "style": "value"
-              }
-            },
-            {
-              "type": "when",
-              "condition": "state.hasData",
-              "then": {
+                "text": "{{state.by2.tightName}}",
+                "style": "body"
+              },
+              {
                 "type": "text",
-                "text": "{{state.caption}}",
+                "text": "{{state.by2.tightMetric}}",
                 "style": "caption"
               }
-            },
-            {
-              "type": "when",
-              "condition": "state.isEmpty",
-              "then": {
-                "type": "text",
-                "text": "{{t.noSessionBody}}",
-                "style": "caption"
-              }
-            }
-          ],
-          "spacing": 2
-        },
-        {
-          "type": "spacer"
-        },
-        {
-          "type": "when",
-          "condition": "state.hasData",
-          "then": {
+            ],
+            "spacing": 2
+          },
+          {
+            "type": "spacer"
+          },
+          {
             "type": "ring",
-            "label": "{{t.usage}}",
-            "percent": "{{state.maxUsed}}"
+            "label": "",
+            "percent": "state.by2.leftNum"
           }
-        }
-      ],
-      "spacing": 8
+        ],
+        "spacing": 8
+      }
     },
     {
-      "type": "rows",
-      "items": "state.rows",
-      "title": "title",
-      "value": "value"
+      "type": "when",
+      "condition": "state.by2.isEmpty",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.noSession}}",
+            "style": "title"
+          },
+          {
+            "type": "text",
+            "text": "{{t.noSessionBody}}",
+            "style": "body"
+          }
+        ],
+        "spacing": 2
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by2.p0",
+      "then": {
+        "type": "progress",
+        "value": "state.by2.p0.left",
+        "label": "{{state.by2.p0.name}}"
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by2.p1",
+      "then": {
+        "type": "progress",
+        "value": "state.by2.p1.left",
+        "label": "{{state.by2.p1.name}}"
+      }
     }
   ],
-  "spacing": 8
+  "spacing": 12
 }

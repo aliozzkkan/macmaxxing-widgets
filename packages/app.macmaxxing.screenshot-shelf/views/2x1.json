@@ -20,24 +20,16 @@
       "children": [
         {
           "type": "text",
-          "text": "{{state.latestName}}",
-          "style": "body"
+          "text": "{{state.count}}",
+          "style": "value"
         },
         {
           "type": "text",
-          "text": "{{t.latest}}",
-          "style": "caption"
+          "text": "{{t.shortCount}}",
+          "style": "body"
         }
       ],
-      "spacing": 2
-    },
-    {
-      "type": "spacer"
-    },
-    {
-      "type": "value",
-      "label": "{{t.count}}",
-      "value": "{{state.count}}"
+      "spacing": 1
     }
   ],
   "spacing": 8

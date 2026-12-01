@@ -1,8 +1,8 @@
 {
-  "type": "hstack",
+  "type": "vstack",
   "children": [
     {
-      "type": "vstack",
+      "type": "hstack",
       "children": [
         {
           "type": "when",
@@ -15,62 +15,45 @@
           }
         },
         {
-          "type": "list",
-          "items": "state.items",
-          "id": "id",
-          "title": "title",
-          "detail": "detail",
-          "symbol": "sym",
-          "image": "image",
-          "action": "copy",
-          "menu": [
-            {
-              "title": "{{t.copy}}",
-              "action": "copy",
-              "symbol": "doc.on.doc"
-            },
-            {
-              "title": "{{t.copyClean}}",
-              "action": "copyClean",
-              "symbol": "link"
-            },
-            {
-              "title": "{{t.pin}}",
-              "action": "pin",
-              "symbol": "pin"
-            },
-            {
-              "title": "{{t.paste}}",
-              "action": "paste",
-              "symbol": "text.badge.checkmark"
-            }
-          ],
-          "emptyText": "{{t.empty}}"
+          "type": "text",
+          "text": "{{t.itemsCount}}",
+          "style": "caption"
         }
       ],
-      "spacing": 6
+      "spacing": 8
     },
     {
-      "type": "vstack",
-      "children": [
+      "type": "list",
+      "items": "state.list3x3",
+      "id": "id",
+      "title": "title",
+      "symbol": "sym",
+      "image": "image",
+      "action": "copy",
+      "menu": [
         {
-          "type": "value",
-          "label": "{{t.items}}",
-          "value": "{{state.count}}"
+          "title": "{{t.copy}}",
+          "action": "copy",
+          "symbol": "doc.on.doc"
         },
         {
-          "type": "text",
-          "text": "{{t.latest}}",
-          "style": "caption"
+          "title": "{{t.copyClean}}",
+          "action": "copyClean",
+          "symbol": "link"
         },
         {
-          "type": "text",
-          "text": "{{state.latest}}",
-          "style": "body"
+          "title": "{{t.pin}}",
+          "action": "pin",
+          "symbol": "pin"
+        },
+        {
+          "title": "{{t.paste}}",
+          "action": "paste",
+          "symbol": "text.badge.checkmark"
         }
       ],
-      "spacing": 3
+      "emptyText": "{{t.empty}}"
     }
   ],
-  "spacing": 10
+  "spacing": 6
 }

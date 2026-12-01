@@ -1,11 +1,7 @@
 {
   "type": "vstack",
-  "spacing": 6,
+  "spacing": 0,
   "children": [
-    {
-      "type": "symbol",
-      "name": "lock.shield"
-    },
     {
       "type": "button",
       "title": "{{t.title}}",

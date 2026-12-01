@@ -9,6 +9,16 @@
     "official": true,
     "bundled": false
   },
+  "app.macmaxxing.app-traffic": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
+  "app.macmaxxing.archive-extractor": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
   "app.macmaxxing.calendar": {
     "owner": "aliozzkkan",
     "official": true,
@@ -29,6 +39,11 @@
     "official": true,
     "bundled": true
   },
+  "app.macmaxxing.dev-tools": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
   "app.macmaxxing.device-batteries": {
     "owner": "aliozzkkan",
     "official": true,
@@ -38,6 +53,11 @@
     "owner": "aliozzkkan",
     "official": true,
     "bundled": true
+  },
+  "app.macmaxxing.focus-timer": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
   },
   "app.macmaxxing.github-center": {
     "owner": "aliozzkkan",
@@ -69,7 +89,17 @@
     "official": true,
     "bundled": false
   },
+  "app.macmaxxing.password-generator": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
   "app.macmaxxing.permissions": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
+  "app.macmaxxing.quick-notes": {
     "owner": "aliozzkkan",
     "official": true,
     "bundled": false
@@ -85,6 +115,11 @@
     "bundled": false
   },
   "app.macmaxxing.reminders": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
+  "app.macmaxxing.screen-recorder": {
     "owner": "aliozzkkan",
     "official": true,
     "bundled": false
@@ -134,7 +169,17 @@
     "official": true,
     "bundled": false
   },
+  "app.macmaxxing.weather": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
   "app.macmaxxing.widget-library": {
+    "owner": "aliozzkkan",
+    "official": true,
+    "bundled": false
+  },
+  "app.macmaxxing.window-layout": {
     "owner": "aliozzkkan",
     "official": true,
     "bundled": false

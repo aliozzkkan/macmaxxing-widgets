@@ -3,10 +3,6 @@
   "spacing": 10,
   "children": [
     {
-      "type": "symbol",
-      "name": "square.grid.2x2"
-    },
-    {
       "type": "spacer"
     },
     {

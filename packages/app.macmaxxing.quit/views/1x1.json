@@ -1,11 +1,7 @@
 {
   "type": "vstack",
-  "spacing": 6,
+  "spacing": 0,
   "children": [
-    {
-      "type": "symbol",
-      "name": "power"
-    },
     {
       "type": "button",
       "title": "{{t.title}}",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "app.macmaxxing.screenshot-shelf",
-  "version": "2.0.0",
+  "version": "2.5.0",
   "minimumHostVersion": "1.0.0",
   "author": {
     "name": "Appnor",
@@ -40,6 +40,6 @@
   "refreshIntervalSeconds": 10,
   "defaultSettings": {
     "refreshIntervalSeconds": 10,
-    "maximumRows": 6
+    "maximumRows": 12
   }
 }

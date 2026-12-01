@@ -1,11 +1,7 @@
 {
   "type": "vstack",
-  "spacing": 6,
+  "spacing": 0,
   "children": [
-    {
-      "type": "symbol",
-      "name": "arrow.clockwise"
-    },
     {
       "type": "button",
       "title": "{{t.title}}",

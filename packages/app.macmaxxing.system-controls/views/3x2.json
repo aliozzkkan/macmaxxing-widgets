@@ -1,15 +1,18 @@
 {
   "type": "vstack",
-  "spacing": 8,
   "children": [
     {
       "type": "hstack",
-      "spacing": 8,
       "children": [
         {
-          "type": "value",
-          "label": "{{t.volume}}",
-          "value": "{{state.volumeText}}"
+          "type": "text",
+          "text": "{{t.volumePct}}",
+          "style": "value"
+        },
+        {
+          "type": "text",
+          "text": "{{t.volume}}",
+          "style": "caption"
         },
         {
           "type": "spacer"
@@ -23,57 +26,96 @@
             "tone": "warning"
           }
         }
-      ]
+      ],
+      "spacing": 6
+    },
+    {
+      "type": "progress",
+      "value": "state.level",
+      "label": ""
+    },
+    {
+      "type": "spacer"
     },
     {
       "type": "hstack",
-      "spacing": 6,
       "children": [
         {
-          "type": "when",
-          "condition": "state.isMuted",
-          "then": {
-            "type": "button",
-            "title": "{{t.unmute}}",
-            "action": "toggleMute",
-            "symbol": "speaker.wave.2"
-          }
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isMuted",
+              "then": {
+                "type": "button",
+                "title": "{{t.unmute}}",
+                "action": "toggleMute",
+                "symbol": "",
+                "fill": true
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.notMuted",
+              "then": {
+                "type": "button",
+                "title": "{{t.mute}}",
+                "action": "toggleMute",
+                "symbol": "",
+                "fill": true
+              }
+            }
+          ],
+          "spacing": 0
         },
         {
-          "type": "when",
-          "condition": "state.notMuted",
-          "then": {
-            "type": "button",
-            "title": "{{t.mute}}",
-            "action": "toggleMute",
-            "symbol": "speaker.slash"
-          }
-        },
-        {
-          "type": "button",
-          "title": "{{t.sleep}}",
-          "action": "displaySleep",
-          "symbol": "display"
+          "type": "vstack",
+          "children": [
+            {
+              "type": "button",
+              "title": "{{t.sleepMid}}",
+              "action": "displaySleep",
+              "symbol": "",
+              "fill": true
+            }
+          ],
+          "spacing": 0
         }
-      ]
+      ],
+      "spacing": 6
     },
     {
       "type": "hstack",
-      "spacing": 6,
       "children": [
         {
-          "type": "button",
-          "title": "{{t.down}}",
-          "action": "volumeDown",
-          "symbol": "speaker.wave.1"
+          "type": "vstack",
+          "children": [
+            {
+              "type": "button",
+              "title": "{{t.downG}}",
+              "action": "volumeDown",
+              "symbol": "",
+              "fill": true
+            }
+          ],
+          "spacing": 0
         },
         {
-          "type": "button",
-          "title": "{{t.up}}",
-          "action": "volumeUp",
-          "symbol": "speaker.wave.3"
+          "type": "vstack",
+          "children": [
+            {
+              "type": "button",
+              "title": "{{t.upG}}",
+              "action": "volumeUp",
+              "symbol": "",
+              "fill": true
+            }
+          ],
+          "spacing": 0
         }
-      ]
+      ],
+      "spacing": 6
     }
-  ]
+  ],
+  "spacing": 6
 }

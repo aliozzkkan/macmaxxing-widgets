@@ -12,16 +12,16 @@
           "children": [
             {
               "type": "when",
-              "condition": "state.hasData",
+              "condition": "state.by1.hasData",
               "then": {
                 "type": "text",
-                "text": "{{state.leastText}} {{t.left}}",
+                "text": "{{state.by1.leastText}} {{t.left}}",
                 "style": "value"
               }
             },
             {
               "type": "when",
-              "condition": "state.isEmpty",
+              "condition": "state.by1.isEmpty",
               "then": {
                 "type": "text",
                 "text": "{{t.noSession}}",
@@ -30,16 +30,16 @@
             },
             {
               "type": "when",
-              "condition": "state.hasData",
+              "condition": "state.by1.hasData",
               "then": {
                 "type": "text",
-                "text": "{{state.caption}}",
+                "text": "{{state.by1.caption}}",
                 "style": "caption"
               }
             },
             {
               "type": "when",
-              "condition": "state.isEmpty",
+              "condition": "state.by1.isEmpty",
               "then": {
                 "type": "text",
                 "text": "{{t.noSessionBody}}",
@@ -54,11 +54,11 @@
         },
         {
           "type": "when",
-          "condition": "state.hasData",
+          "condition": "state.by1.hasData",
           "then": {
             "type": "value",
             "label": "{{t.usage}}",
-            "value": "{{state.maxUsedText}}"
+            "value": "{{state.by1.maxUsedText}}"
           }
         }
       ],

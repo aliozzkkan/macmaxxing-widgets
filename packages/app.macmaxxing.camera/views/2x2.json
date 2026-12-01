@@ -92,9 +92,18 @@
           "condition": "state.isDenied",
           "then": {
             "type": "button",
-            "title": "{{t.openStudio}}",
-            "action": "primary",
-            "symbol": "camera.fill"
+            "title": "{{t.openSettings}}",
+            "action": "settings",
+            "symbol": "gearshape"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.hasError",
+          "then": {
+            "type": "text",
+            "text": "{{t.error}}",
+            "style": "caption"
           }
         }
       ],

@@ -8,6 +8,27 @@
   ],
   "action": "dropped",
   "child": {
-    "type": "spacer"
+    "type": "vstack",
+    "spacing": 2,
+    "children": [
+      {
+        "type": "when",
+        "condition": "state.isLocked",
+        "then": {
+          "type": "text",
+          "text": "{{t.locked}}",
+          "style": "body"
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.isUnlocked",
+        "then": {
+          "type": "value",
+          "label": "{{t.shelf}}",
+          "value": "{{state.itemCount}}"
+        }
+      }
+    ]
   }
 }

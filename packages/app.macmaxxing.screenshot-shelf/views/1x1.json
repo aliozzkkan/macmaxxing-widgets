@@ -2,14 +2,15 @@
   "type": "vstack",
   "children": [
     {
-      "type": "symbol",
-      "name": "photo.on.rectangle"
+      "type": "text",
+      "text": "{{state.count}}",
+      "style": "value"
     },
     {
-      "type": "value",
-      "label": "{{t.count}}",
-      "value": "{{state.count}}"
+      "type": "text",
+      "text": "{{t.shortCount}}",
+      "style": "body"
     }
   ],
-  "spacing": 4
+  "spacing": 1
 }

@@ -6,101 +6,128 @@
   ],
   "action": "dropped",
   "child": {
-    "type": "hstack",
+    "type": "vstack",
     "children": [
       {
-        "type": "symbol",
-        "name": "arrow.down.circle.fill"
-      },
-      {
-        "type": "vstack",
-        "children": [
-          {
-            "type": "vstack",
-            "children": [
-              {
-                "type": "when",
-                "condition": "state.isIdle",
-                "then": {
-                  "type": "text",
-                  "text": "{{t.drop}}",
-                  "style": "body"
-                }
-              },
-              {
-                "type": "when",
-                "condition": "state.isPreparing",
-                "then": {
-                  "type": "text",
-                  "text": "{{t.preparing}}",
-                  "style": "body"
-                }
-              },
-              {
-                "type": "when",
-                "condition": "state.isDownloading",
-                "then": {
-                  "type": "text",
-                  "text": "{{state.message}}",
-                  "style": "body"
-                }
-              },
-              {
-                "type": "when",
-                "condition": "state.isFinished",
-                "then": {
-                  "type": "text",
-                  "text": "{{t.finished}}",
-                  "style": "body"
-                }
-              },
-              {
-                "type": "when",
-                "condition": "state.isFailed",
-                "then": {
-                  "type": "text",
-                  "text": "{{t.failed}}",
-                  "style": "body"
-                }
-              },
-              {
-                "type": "when",
-                "condition": "state.isCancelled",
-                "then": {
-                  "type": "text",
-                  "text": "{{t.cancelled}}",
-                  "style": "body"
-                }
-              }
-            ],
-            "spacing": 0
-          },
-          {
-            "type": "when",
-            "condition": "state.isDownloading",
-            "then": {
-              "type": "progress",
-              "value": "state.progress",
-              "label": "{{state.progress}}%"
-            }
-          }
-        ],
-        "spacing": 2
-      },
-      {
-        "type": "spacer"
+        "type": "when",
+        "condition": "state.isDownloading",
+        "then": {
+          "type": "text",
+          "text": "{{t.progressPct}}",
+          "style": "value"
+        }
       },
       {
         "type": "when",
-        "condition": "state.isBusy",
+        "condition": "state.isDownloading",
         "then": {
-          "type": "button",
-          "title": "{{t.cancel}}",
-          "action": "cancel",
-          "symbol": "xmark.circle"
+          "type": "progress",
+          "value": "state.progress",
+          "label": ""
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.notDownloading",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isIdle",
+              "then": {
+                "type": "text",
+                "text": "{{t.dropShort}}",
+                "style": "title"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isPreparing",
+              "then": {
+                "type": "text",
+                "text": "{{t.preparing}}",
+                "style": "title"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isDownloading",
+              "then": {
+                "type": "text",
+                "text": "{{t.downloading}}",
+                "style": "title"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isFinished",
+              "then": {
+                "type": "text",
+                "text": "{{t.finishedShort}}",
+                "style": "title"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isFailed",
+              "then": {
+                "type": "text",
+                "text": "{{t.failedShort}}",
+                "style": "title"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isCancelled",
+              "then": {
+                "type": "text",
+                "text": "{{t.cancelled}}",
+                "style": "title"
+              }
+            }
+          ],
+          "spacing": 0
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.notDownloading",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.hasSubtitle",
+              "then": {
+                "type": "text",
+                "text": "{{state.subtitle}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isIdle",
+              "then": {
+                "type": "text",
+                "text": "{{t.hintDrop}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isCancelled",
+              "then": {
+                "type": "text",
+                "text": "{{t.hintDrop}}",
+                "style": "caption"
+              }
+            }
+          ],
+          "spacing": 0
         }
       }
     ],
-    "spacing": 8
+    "spacing": 3
   }
 }

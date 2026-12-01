@@ -5,6 +5,11 @@ function apply(snapshot) {
   var volume = typeof snapshot.volume === "number" ? snapshot.volume : null;
   widget.setState({
     volume: volume === null ? 0 : volume,
+    lvlOff: snapshot.muted === true || volume === null || volume === 0,
+    lvlLow: snapshot.muted !== true && volume !== null && volume > 0 && volume < 34,
+    lvlMid: snapshot.muted !== true && volume !== null && volume >= 34 && volume < 67,
+    lvlHigh: snapshot.muted !== true && volume !== null && volume >= 67,
+    level: snapshot.muted === true || volume === null ? 0 : volume,
     volumeText: volume === null ? "--" : "%" + volume,
     isMuted: snapshot.muted === true,
     notMuted: snapshot.muted !== true

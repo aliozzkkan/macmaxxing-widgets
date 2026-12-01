@@ -1,43 +1,38 @@
 {
-  "type": "hstack",
-  "spacing": 8,
+  "type": "vstack",
   "children": [
     {
-      "type": "value",
-      "label": "{{t.volume}}",
-      "value": "{{state.volumeText}}"
+      "type": "hstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.notMuted",
+          "then": {
+            "type": "text",
+            "text": "{{t.volumePct}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isMuted",
+          "then": {
+            "type": "text",
+            "text": "{{t.muted}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "spacer"
+        }
+      ],
+      "spacing": 4
     },
     {
-      "type": "spacer"
-    },
-    {
-      "type": "when",
-      "condition": "state.isMuted",
-      "then": {
-        "type": "badge",
-        "text": "{{t.muted}}",
-        "tone": "warning"
-      }
-    },
-    {
-      "type": "when",
-      "condition": "state.isMuted",
-      "then": {
-        "type": "button",
-        "title": "{{t.unmute}}",
-        "action": "toggleMute",
-        "symbol": "speaker.wave.2"
-      }
-    },
-    {
-      "type": "when",
-      "condition": "state.notMuted",
-      "then": {
-        "type": "button",
-        "title": "{{t.mute}}",
-        "action": "toggleMute",
-        "symbol": "speaker.slash"
-      }
+      "type": "progress",
+      "value": "state.level",
+      "label": ""
     }
-  ]
+  ],
+  "spacing": 4
 }
